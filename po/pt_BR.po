@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 13:55-0300\n"
-"PO-Revision-Date: 2026-11-05 19:28-0300\n"
+"POT-Creation-Date: 2026-11-20 13:49-0300\n"
+"PO-Revision-Date: 2026-11-30 16:40-0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pt_BR\n"
@@ -18,36 +18,44 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.10\n"
 
-#: panapidas/main.py:117
+#: panapidas/main.py:113
 msgid "Request saved!"
 msgstr "Requisição Salva!"
 
-#: panapidas/main.py:124
+#: panapidas/main.py:121
 msgid "Environment Group deleted!"
 msgstr "Grupo de variáveis deletado!"
 
-#: panapidas/main.py:155
-msgid "Environment Group Saved!"
-msgstr "Grupo de variáveis Salvo!"
+#: panapidas/main.py:123
+msgid "Failed to delete environment group"
+msgstr "Falha em deletar o grupo de variáveis"
 
-#: panapidas/main.py:183
+#: panapidas/main.py:152
+msgid "Some variables failed to sync: {names}"
+msgstr "Algumas variável de ambiente falharam na sincronização : {names}"
+
+#: panapidas/main.py:157
+msgid "Environment updated successfully"
+msgstr "Variável de ambiente atualizadas com sucesso"
+
+#: panapidas/main.py:224
 msgid "translator-credits"
 msgstr "crédito dos tradutores"
 
-#: panapidas/main.py:196
+#: panapidas/main.py:237
 msgid "Collection imported successfully!"
 msgstr "Coleção importada com sucesso!"
 
-#: panapidas/main.py:219
+#: panapidas/main.py:259
 msgid "Are you sure you want to delete this item?"
 msgstr "Tem certeza de que deseja excluir este item?"
 
-#: panapidas/main.py:241 panapidas/main.py:253
+#: panapidas/main.py:281 panapidas/main.py:293
 #: panapidas/widget/item_popover.py:43 panapidas/widget/request_sidebar.blp:39
 msgid "New Group"
 msgstr "Novo Grupo"
 
-#: panapidas/main.py:249 panapidas/main.py:257
+#: panapidas/main.py:289 panapidas/main.py:297
 #: panapidas/widget/item_popover.py:49 panapidas/widget/request_sidebar.blp:44
 msgid "New Request"
 msgstr "Nova Requisição"
@@ -62,7 +70,7 @@ msgstr "Pesquisar Variável"
 
 #. sensitive: false;
 #: panapidas/page/env_config_page.blp:20
-#: panapidas/widget/add_certificate.blp:10 panapidas/window.blp:31
+#: panapidas/widget/add_certificate.blp:10 panapidas/window.blp:44
 msgid "Save"
 msgstr "Salvar"
 
@@ -70,7 +78,7 @@ msgstr "Salvar"
 msgid "Variables not found"
 msgstr "Variável não encontrada"
 
-#: panapidas/page/env_config_page.py:94 panapidas/page/env_page.py:64
+#: panapidas/page/env_config_page.py:95 panapidas/page/env_page.py:65
 msgid "No matches found for your search."
 msgstr "Nenhum resultado encontrado para sua busca."
 
@@ -88,33 +96,33 @@ msgstr "Adicionar Novo Grupo"
 
 #: panapidas/page/env_page.blp:68
 msgid "Group not found"
-msgstr "Grupo não encontrado"
+msgstr "Grupo nao encontrado"
 
-#: panapidas/page/env_page.py:44
+#: panapidas/page/env_page.py:45
 msgid "Are you sure you want to delete this environment group?"
 msgstr "Tem certeza de que deseja excluir este grupo de ambientes?"
 
-#: panapidas/page/env_page.py:74
+#: panapidas/page/env_page.py:75
 msgid "New Environment Group"
 msgstr "Novo Grupo de Variáveis"
 
-#: panapidas/page/env_page.py:99
+#: panapidas/page/env_page.py:100
 msgid "Open Group"
 msgstr "Abrir Grupo"
 
-#: panapidas/page/env_page.py:103
+#: panapidas/page/env_page.py:104
 msgid "Remove Group"
 msgstr "Remover Grupo"
 
-#: panapidas/page/env_page.py:107 panapidas/page/env_page.py:206
+#: panapidas/page/env_page.py:108 panapidas/page/env_page.py:207
 msgid "Rename Group"
 msgstr "Renomear Grupo"
 
-#: panapidas/page/env_page.py:119
+#: panapidas/page/env_page.py:120
 msgid "Unnamed Environment Group"
 msgstr "Grupo de Variáveis Sem Nome"
 
-#: panapidas/page/env_page.py:207
+#: panapidas/page/env_page.py:208
 msgid "Change the name of the environment group."
 msgstr "Altere o nome do grupo de ambiente."
 
@@ -159,81 +167,81 @@ msgstr "Adicione ou remova certificados para conexões seguras"
 msgid "Add Certificate"
 msgstr "Adicionar Certificado"
 
-#: panapidas/page/preferences/preferences_page.py:74
+#: panapidas/page/preferences/preferences_page.py:73
 msgid "Delete Certificate"
 msgstr "Deletar Certificado"
 
-#: panapidas/page/request_page.blp:45
+#: panapidas/page/request_page.blp:44
 msgid "Enter URL"
 msgstr "Insira a URL"
 
-#: panapidas/page/request_page.blp:51
+#: panapidas/page/request_page.blp:50
 msgid "Send"
 msgstr "Enviar"
 
-#: panapidas/page/request_page.blp:65 panapidas/widget/add_certificate.blp:9
+#: panapidas/page/request_page.blp:64 panapidas/widget/add_certificate.blp:9
 #: panapidas/widget/change_value_dialog.blp:9
 #: panapidas/widget/delete_dialog.blp:10
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: panapidas/page/request_page.blp:98
+#: panapidas/page/request_page.blp:97
 msgid "Params"
 msgstr "Parâmetros"
 
-#: panapidas/page/request_page.blp:125 panapidas/page/request_page.blp:294
+#: panapidas/page/request_page.blp:124 panapidas/page/request_page.blp:293
 msgid "Headers"
 msgstr "Cabeçalho"
 
-#: panapidas/page/request_page.blp:152 panapidas/page/request_page.blp:289
+#: panapidas/page/request_page.blp:151 panapidas/page/request_page.blp:288
 msgid "Body"
 msgstr "Body"
 
-#: panapidas/page/request_page.blp:169
+#: panapidas/page/request_page.blp:168
 msgid "None"
 msgstr "Nenhum"
 
-#: panapidas/page/request_page.blp:174
+#: panapidas/page/request_page.blp:173
 msgid "form-data"
 msgstr "form-data"
 
-#: panapidas/page/request_page.blp:179
+#: panapidas/page/request_page.blp:178
 msgid "x-www-form-urlencoded"
 msgstr "x-www-form-urlencoded"
 
-#: panapidas/page/request_page.blp:184
+#: panapidas/page/request_page.blp:183
 msgid "raw"
 msgstr "raw"
 
-#: panapidas/page/request_page.blp:200
+#: panapidas/page/request_page.blp:199
 msgid "Script"
 msgstr "Script"
 
-#: panapidas/page/request_page.blp:219
+#: panapidas/page/request_page.blp:218
 msgid "Pre-request"
 msgstr "Pré-requisição"
 
-#: panapidas/page/request_page.blp:224
+#: panapidas/page/request_page.blp:223
 msgid "Post-request"
 msgstr "Pos-requisição"
 
-#: panapidas/page/request_page.blp:230
+#: panapidas/page/request_page.blp:229
 msgid "View Scripts"
-msgstr "Ver Scripts"
+msgstr "Visualizar Scripts"
 
-#: panapidas/page/request_page.blp:273 panapidas/page/script_info_page.blp:45
+#: panapidas/page/request_page.blp:272 panapidas/page/script_info_page.blp:45
 msgid "Response"
 msgstr "Resposta"
 
-#: panapidas/page/request_page.blp:309
+#: panapidas/page/request_page.blp:308
 msgid "Status: "
 msgstr "Status: "
 
-#: panapidas/page/request_page.blp:314
+#: panapidas/page/request_page.blp:313
 msgid "Time: "
 msgstr "Tempo: "
 
-#: panapidas/page/request_page.blp:319
+#: panapidas/page/request_page.blp:318
 msgid "Size: "
 msgstr "Tamanho: "
 
@@ -314,9 +322,9 @@ msgstr "Salvar Requisição"
 
 #: panapidas/shortcuts-dialog.blp:36
 msgid "Save Env"
-msgstr "Salvar Variable"
+msgstr "Salvar Requisição"
 
-#: panapidas/utils/entry_env_formatter.py:121
+#: panapidas/utils/entry_env_formatter.py:120
 msgid ""
 "No active environment selected. Please select an environment to edit its "
 "variables."
@@ -324,9 +332,9 @@ msgstr ""
 "Nenhum ambiente selecionado. Selecione um ambiente para editar suas "
 "variáveis."
 
-#: panapidas/utils/entry_env_formatter.py:127
+#: panapidas/utils/entry_env_formatter.py:126
 msgid "Variable: {key}"
-msgstr "Variáveis: {key}"
+msgstr "Variável: {key}"
 
 #: panapidas/widget/add_certificate.blp:17
 msgid "Certificate Url"
@@ -362,7 +370,7 @@ msgstr "Aplicar"
 msgid "Enter new value"
 msgstr "Insira o novo valor"
 
-#: panapidas/widget/copy_code.blp:24
+#: panapidas/widget/copy_code.blp:23
 msgid "Copy to clipboard"
 msgstr "Copiar para a área de transferência"
 
@@ -434,7 +442,7 @@ msgstr "_Atalhos do Teclado"
 msgid "_About Panapidas"
 msgstr "_Sobre Panapidas"
 
-#: panapidas/window.blp:5 panapidas/window.blp:50
+#: panapidas/window.blp:5 panapidas/window.blp:63
 msgid "Panapidas"
 msgstr "Panapidas"
 
@@ -442,15 +450,14 @@ msgstr "Panapidas"
 msgid "Requests"
 msgstr "Requisições"
 
-#: panapidas/window.blp:51
+#: panapidas/window.blp:26
+msgid "No Environment"
+msgstr "Sem Variáveis"
+
+#: panapidas/window.blp:37
+msgid "Select a env group"
+msgstr "Selecione um grupo de variáveis"
+
+#: panapidas/window.blp:64
 msgid "Select or create a request."
 msgstr "Selecione ou crie uma requisição."
-
-#~ msgid "Show script info"
-#~ msgstr "Exibir scripts"
-
-#~ msgid "Add New Env"
-#~ msgstr "Adicionar nova Variável"
-
-#~ msgid "Rename Environment"
-#~ msgstr "Renomear Environment"

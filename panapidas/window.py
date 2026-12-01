@@ -38,6 +38,7 @@ class PanapidasWindow(Adw.ApplicationWindow):
 
     split_view = Gtk.Template.Child()
     page_navigation_view = Gtk.Template.Child()
+    no_env_group_env = Gtk.Template.Child()
     env_group_dropdown = Gtk.Template.Child()
     request_layout = Gtk.Template.Child()
     env_config_layout = Gtk.Template.Child()
@@ -57,7 +58,12 @@ class PanapidasWindow(Adw.ApplicationWindow):
 
         self.activeEnv = ActiveEnvs()
 
+        if (envs_store.get_n_items() == 0):
+            self.env_group_dropdown.set_visible(False)
+            self.no_env_group_env.set_visible(True)
+
         self.env_store = envs_store
+        self.env_store.connect("items-changed", self._on_env_changed)
         self._load_env_dropdown()
 
         self.env_layout = EnvPage(env_store=self.env_store)
@@ -79,6 +85,14 @@ class PanapidasWindow(Adw.ApplicationWindow):
         action.connect('activate', self._on_open_envs)
 
         self.add_action(action)
+
+    def _on_env_changed(self, store: Gio.ListStore, _position: int, _removed: int, _added: int):
+        if store.get_n_items() <= 0:
+            self.env_group_dropdown.set_visible(False)
+            self.no_env_group_env.set_visible(True)
+        else:
+            self.env_group_dropdown.set_visible(True)
+            self.no_env_group_env.set_visible(False)
     
     def _on_open_envs(self, _action: Gio.SimpleAction, _target):
         self.page_navigation_view.push(self.env_layout)

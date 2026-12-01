@@ -1,7 +1,7 @@
 # List of source fië é les containing translatable strings.
 # Please keep this file sorted alphabetically.
 data/dev.eltonarodrigues.panapidas.desktop.in
-data/dev.eltonarodrigues.panapidas.metainfo.xml.in
+data/dev.eltonarodrigues.panapidas.metainfo.xml.in.in
 data/dev.eltonarodrigues.panapidas.gschema.xml
 panapidas/main.py
 panapidas/page/env_config_page.blp

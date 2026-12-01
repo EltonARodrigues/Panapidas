@@ -21,7 +21,20 @@ template $PanapidasWindow: Adw.ApplicationWindow {
               [top]
               Adw.HeaderBar content_header_bar {
                 [start]
+                Box no_env_group_env{
+                  Label {
+                    label: _("No Environment");
+                    margin-start: 9;
+                    margin-end: 9;
+                  }
+
+                  styles [
+                    "card",
+                    "custom_no_env"
+                  ]
+                }
                 DropDown env_group_dropdown {
+                  tooltip-text: _("Select a env group");
                   notify::selected-item => $on_env_group_selected();
                 }
 

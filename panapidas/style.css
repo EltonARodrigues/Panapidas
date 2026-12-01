@@ -55,7 +55,7 @@
 } */
 
 .list-view-env row:hover {
-  background-color:  color-mix(in srgb, currentColor 7%, transparent);
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
 }
 
 .row_checkbox {
@@ -78,42 +78,47 @@
 }
 
 .code_copy {
-   border-radius: 9px;
+  border-radius: 9px;
 }
 
 .method_pill {
-    min-width: 60px;
-    border-radius: 6px;
-    padding: 2px 8px;
-    margin: 5px;
+  min-width: 60px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin: 5px;
 }
 
 .method_get {
-    background-color: #4CAF50;
-    color: white;
+  background-color: #4CAF50;
+  color: white;
 }
 
 .method_post {
-    background-color: #2196F3;
-    color: white;
+  background-color: #2196F3;
+  color: white;
 }
 
 .method_put {
-    background-color: #FF9800;
-    color: white;
+  background-color: #FF9800;
+  color: white;
 }
 
 .method_delete {
-    background-color: #F44336;
-    color: white;
+  background-color: #F44336;
+  color: white;
 }
 
 .method_patch {
-    background-color: #9C27B0;
-    color: white;
+  background-color: #9C27B0;
+  color: white;
 }
 
 .method_head {
-    background-color: #607D8B;
-    color: white;
+  background-color: #607D8B;
+  color: white;
+}
+
+.custom_no_env {
+  background-color: var(--headerbar-bg-color);
+  border-radius: 5px
 }

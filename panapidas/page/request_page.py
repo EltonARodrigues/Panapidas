@@ -42,6 +42,10 @@ from panapidas.request.script_request import ScriptRequest
 class RequestPage(Adw.Bin):
     __gtype_name__ = "RequestPage"
 
+    __gsignals__ = {
+        "expand-response": (GObject.SignalFlags.RUN_FIRST, None, (str, str,)),
+    }
+
     http_method_list = Gtk.Template.Child()
     method_list = Gtk.Template.Child()
     url_entry = Gtk.Template.Child()
@@ -52,8 +56,11 @@ class RequestPage(Adw.Bin):
     body_toggle_type = Gtk.Template.Child()
     body_type_request = Gtk.Template.Child()
     response_body = Gtk.Template.Child()
+    expand_response_button = Gtk.Template.Child()
     default_status_bar_label = Gtk.Template.Child()
     request_info_toggle_group = Gtk.Template.Child()
+    response_header_scrolled_window = Gtk.Template.Child()
+    response_body_scrolled_window = Gtk.Template.Child()
     response_status_label = Gtk.Template.Child()
     response_time_label = Gtk.Template.Child()
     response_size_label = Gtk.Template.Child()
@@ -136,6 +143,7 @@ class RequestPage(Adw.Bin):
 
     def _reset_response(self):
         self.response_body.set_response("")
+        self.expand_response_button.set_visible(False)
         self.default_status_bar_label.set_visible(True)
 
         self.request_info_toggle_group.set_visible(False)
@@ -164,6 +172,9 @@ class RequestPage(Adw.Bin):
 
         self.response_body.set_language(response.response_type)
         self.response_body.set_response(response.body)
+        self.expand_response_button.set_visible(True)
+        self.response_header_scrolled_window.set_visible(False)
+        self.response_body_scrolled_window.set_visible(True)
 
         status_script = self.script_runner.run(self.scripts["pos_script"], response=response)
         if not status_script:
@@ -309,13 +320,20 @@ class RequestPage(Adw.Bin):
     ):
         toggle_name = widget.get_property(active_name.get_name())
         if (toggle_name == "body"):
-            self.response_header_list.set_visible(False)
-            self.response_body.set_visible(True)
+            self.response_header_scrolled_window.set_visible(False)
+            self.response_body_scrolled_window.set_visible(True)
+            self.expand_response_button.set_visible(True)
 
         if (toggle_name == "headers"):
-            self.response_header_list.set_visible(True)
-            self.response_body.set_visible(False)
+            self.response_header_scrolled_window.set_visible(True)
+            self.response_body_scrolled_window.set_visible(False)
+            self.expand_response_button.set_visible(False)
 
+    @Gtk.Template.Callback()
+    def on_expand_response_clicked(self, widget: Gtk.Button):
+        buffer = self.response_body.get_buffer()
+        response_text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), False)
+        self.emit("expand-response", response_text, self.response_body.get_language_name())
 
     @Gtk.Template.Callback()
     def on_method_change(self, widget: Gtk.DropDown, _):

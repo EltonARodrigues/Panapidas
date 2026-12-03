@@ -8,6 +8,7 @@
     <file preprocess="xml-stripblanks">page/env_config_page.ui</file>
     <file preprocess="xml-stripblanks">page/script_info_page.ui</file>
     <file preprocess="xml-stripblanks">page/preferences/preferences_page.ui</file>
+    <file preprocess="xml-stripblanks">page/response_view_page.ui</file>
     <file preprocess="xml-stripblanks">widget/copy_code.ui</file>
     <file preprocess="xml-stripblanks">widget/add_certificate.ui</file>
     <file preprocess="xml-stripblanks">widget/delete_dialog.ui</file>
@@ -22,5 +23,6 @@
   <gresource prefix="/dev/eltonarodrigues/panapidas/icons">
     <file alias="dot-large-symbolic.svg" preprocess="xml-stripblanks">icons/actions/dot-large-symbolic.svg</file>
     <file alias="loupe-minus-symbolic.svg" preprocess="xml-stripblanks">icons/actions/loupe-minus-symbolic.svg</file>
+    <file alias="dashed-rectangle-symbolic.svg" preprocess="xml-stripblanks">icons/actions/dashed-rectangle-symbolic.svg</file>
   </gresource>
 </gresources>

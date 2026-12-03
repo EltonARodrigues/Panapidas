@@ -16,6 +16,7 @@ template $PanapidasWindow: Adw.ApplicationWindow {
         child: Adw.NavigationView page_navigation_view {
           Adw.NavigationPage request_layout {
             title: _("Requests");
+            tag: "request_layout";
 
             Adw.ToolbarView content_request {
               [top]

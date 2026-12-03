@@ -29,21 +29,26 @@ class BodySourceView(GtkSource.View):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-
-        self.set_language("panapidas-request-json")
+        self.language_name = "panapidas-request-json"
+        self.set_language(self.language_name)
 
         self.scheme_manager = GtkSource.StyleSchemeManager.get_default()
         self.style_manager = Adw.StyleManager.get_default()
         self.style_manager.connect("notify::dark", self.update_style)
 
+
         self.update_style()
 
     def set_language(self, language_name: str):
+        self.language_name = language_name
         lang_manager = GtkSource.LanguageManager.get_default()
-        language = lang_manager.get_language(language_name)
+        language = lang_manager.get_language(self.language_name)
 
         if language:
             self.buffer.set_language(language)
+
+    def get_language_name(self) -> str:
+        return self.language_name
 
     def set_response(self, text: str):
         self.buffer.set_text(text, -1)

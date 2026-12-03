@@ -320,33 +320,54 @@ template $RequestPage: Adw.Bin {
         }
       }
 
-      ScrolledWindow {
+      ScrolledWindow response_header_scrolled_window {
         height-request: 180;
         width-request: 600;
         has-frame: false;
         vexpand: true;
+        visible: false;
 
-        styles [
-          "textview",
-        ]
+        Gtk.ListBox response_header_list {
+          styles [
+            "custom_list"
+          ]
 
-        Box {
-          orientation: vertical;
+          selection-mode: none;
+        }
+      }
+
+      Gtk.Overlay overlay {
+        ScrolledWindow response_body_scrolled_window {
+          height-request: 180;
+          width-request: 600;
+          has-frame: false;
+          vexpand: true;
+
+          styles [
+            "textview",
+          ]
 
           $BodySourceView response_body {
             editable: false;
             vexpand: true;
           }
+        }
 
-          Gtk.ListBox response_header_list {
-            visible: false;
+        [overlay]
+        Button expand_response_button {
+          icon-name: "dashed-rectangle-symbolic";
+          tooltip-text: _("Expand Response");
+          margin-bottom: 8;
+          margin-end: 8;
+          halign: end;
+          valign: end;
+          visible: false;
 
-            styles [
-              "custom_list"
-            ]
+          styles [
+            "osd",
+          ]
 
-            selection-mode: none;
-          }
+          clicked => $on_expand_response_clicked();
         }
       }
     }

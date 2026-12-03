@@ -1,0 +1,27 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ResponseViewPage: Adw.NavigationPage {
+  title: _("Response");
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-title: true;
+    }
+
+    content: Adw.Bin {
+      ScrolledWindow {
+        has-frame: false;
+        valign: fill;
+        halign: fill;
+
+
+        $BodySourceView response_body {
+          editable: false;
+          vexpand: true;
+        }
+      }
+    };
+  };
+}

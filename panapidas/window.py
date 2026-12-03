@@ -20,6 +20,7 @@ from gi.repository import Adw, Gio, Gtk, GObject
 
 from panapidas.model.env_object import EnvObject, ActiveEnvs
 from panapidas.widget.request_sidebar import RequestSidebar
+from panapidas.page.response_view_page import ResponseViewPage
 from panapidas.page.request_page import RequestPage
 from panapidas.page.env_page import EnvPage
 from panapidas.page.env_config_page import EnvConfigPage
@@ -43,7 +44,6 @@ class PanapidasWindow(Adw.ApplicationWindow):
     request_layout = Gtk.Template.Child()
     env_config_layout = Gtk.Template.Child()
     content_request = Gtk.Template.Child()
-    request_navigation = Gtk.Template.Child()
     save_request_button = Gtk.Template.Child()
     toast_overlay_status = Gtk.Template.Child()
     empty_status_page = Gtk.Template.Child()
@@ -138,15 +138,21 @@ class PanapidasWindow(Adw.ApplicationWindow):
         self.env_config_layout.set_env(env_object)
         self.page_navigation_view.push(self.env_config_layout)
 
+    def _on_expand_response_clicked(self, _page: RequestPage, response_text: str, language_name: str):
+        response_page = ResponseViewPage(response_text, language_name)
+        self.page_navigation_view.push(response_page)
+
     def on_request_selected(self, sidebar: RequestSidebar, request: Request):
         if request.id not in self.request_pages:
             self.request_pages[request.id] = RequestPage(request)
+            self.request_pages[request.id].connect("expand-response", self._on_expand_response_clicked)
 
         self.request_layout.set_title(request.name)
         self.save_request_button.set_visible(True)
         self.request_selected = self.request_pages[request.id]
         self.request_id_selected = request.id
         self.content_request.set_content(self.request_pages[request.id])
+        self.page_navigation_view.pop_to_tag("request_layout")
 
     def _on_list_model_change(
         self, list_model: Gtk.TreeListModel, position: int, removed: int, added: int
@@ -158,6 +164,7 @@ class PanapidasWindow(Adw.ApplicationWindow):
             removed_ids = list(set(pages_ids).difference(actual_ids))
 
             for request_id in removed_ids:
+                self.request_pages[request_id].unparent()
                 self.request_pages.pop(request_id, None)
 
                 if request_id == self.request_id_selected:

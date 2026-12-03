@@ -26,9 +26,7 @@ RIGHT_MOUSE_BUTTON = 3
 LEFT_MOUSE_BUTTON = 1
 
 
-@Gtk.Template(
-    resource_path="/dev/eltonarodrigues/panapidas/widget/request_sidebar.ui"
-)
+@Gtk.Template(resource_path="/dev/eltonarodrigues/panapidas/widget/request_sidebar.ui")
 class RequestSidebar(Adw.NavigationPage):
     __gtype_name__ = "RequestSidebar"
 
@@ -98,10 +96,19 @@ class RequestSidebar(Adw.NavigationPage):
             gesture_left = Gtk.GestureClick()
             gesture_left.set_button(LEFT_MOUSE_BUTTON)
             gesture_left.connect(
-                "pressed", lambda self, _g, _n, _x, icon: icon.set_visible(True),
-                icon
+                "pressed", lambda self, _g, _n, _x, icon: icon.set_visible(True), icon
             )
             expander.add_controller(gesture_left)
+
+        if hasattr(item, "children"):
+            expand_controller = Gtk.GestureClick()
+            expand_controller.set_button(LEFT_MOUSE_BUTTON)
+            expand_controller.connect(
+                "released",
+                lambda _g, _n, _x, _y, row: row.set_expanded(not row.get_expanded()),
+                tree_row,
+            )
+            expander.add_controller(expand_controller)
 
         method_class = ["method_pill"]
         if hasattr(item, "method") and item.method is not None:

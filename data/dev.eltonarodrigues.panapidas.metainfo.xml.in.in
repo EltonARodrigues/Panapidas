@@ -36,6 +36,17 @@
         </ul>
       </description>
     </release>
+    <release version="1.1.0" date="2026-12-06">
+      <description>
+        <p>1.1.0</p>
+        <ul>
+          <li>Create a page to expand request response body</li>
+          <li>Show horizontal scroll in textview</li>
+          <li>Fix sidebar expand to allow click in all itema area</li>
+          <li>Add empty state when has no env created</li>
+        </ul>
+      </description>
+    </release>
   </releases>
   <branding>
     <color type="primary" scheme_preference="light">#6d1bb3</color>

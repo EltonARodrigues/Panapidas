@@ -186,7 +186,6 @@ template $RequestPage: Adw.Bin {
 
               ScrolledWindow body_type_request {
                 max-content-height: 350;
-                hscrollbar-policy: never;
                 propagate-natural-height: true;
                 has-frame: false;
                 valign: start;
@@ -238,20 +237,14 @@ template $RequestPage: Adw.Bin {
               }
 
               ScrolledWindow script_content {
-                // min-content-height: 200;
                 max-content-height: 350;
-                hscrollbar-policy: never;
                 propagate-natural-height: true;
                 has-frame: false;
-                valign: start;
+                valign: fill;
 
-                child: Box {
-                  orientation: vertical;
-                  margin-top: 5;
-                  margin-bottom: 5;
-
-                  $BodySourceView script_source_view {}
-                };
+                $BodySourceView script_source_view {
+                  height-request: 250;
+                }
               }
             };
           }

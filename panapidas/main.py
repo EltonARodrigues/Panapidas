@@ -113,12 +113,19 @@ class PanapidasApplication(Adw.Application):
         send_notification(_("Request saved!"))
 
     def on_save_envs(self, _window: PanapidasWindow, env_object: EnvObject, send_notification):
+
+        if env_object.id not in self.env_groups.keys():
+            self.env_groups[env_object.id] = env_object.name
+        else:
+            self.env_groups[env_object.id] = env_object.name
+
         self.dataManagement.save_envs(self.envs_store)
 
         if env_object.status == "DELETED":
             def on_group_deleted(success: bool):
                 if success:
                     send_notification(_("Environment Group deleted!"))
+                    del self.env_groups[env_object.id]
                 else:
                     send_notification(_("Failed to delete environment group"))
 

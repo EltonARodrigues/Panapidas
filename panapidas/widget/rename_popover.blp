@@ -28,12 +28,10 @@ template $RenamePopover: Popover {
       }
 
       Button save_new_name {
-        sensitive: true;
         label: _("Rename");
-        use-underline: true;
 
         styles [
-          "destructive-action",
+          "suggested-action",
         ]
 
         clicked => $on_save_name();

@@ -27,12 +27,15 @@ from panapidas.model.requests import RequestItem
 class RenamePopover(Gtk.Popover):
     __gtype_name__ = "RenamePopover"
 
+    rename_entry = Gtk.Template.Child()
     save_new_name = Gtk.Template.Child()
 
     def __init__(self):
         super().__init__()
 
         self.set_position(Gtk.PositionType.RIGHT)
+        self.rename_entry.grab_focus()
+        self.rename_entry.connect("activate", self._on_save_shortcut)
 
         self.save_new_name.set_action_name("app.rename-item")
         self.save_new_name.set_action_target_value(
@@ -42,8 +45,13 @@ class RenamePopover(Gtk.Popover):
     def set_rename_item(self, item: RequestItem):
         self.item = item
 
+    def _on_save_shortcut(self, _widget: Gtk.Entry):
+        self.save_new_name.activate()
+        self.popdown()
+
     @Gtk.Template.Callback()
     def on_rename_change(self, widget: Gtk.Entry):
+        print("aaaa")
         self._rename = widget.get_text()
         item_id = GLib.Variant.new_string(self.item.id)
         new_name = GLib.Variant.new_string(self._rename)

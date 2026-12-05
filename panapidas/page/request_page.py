@@ -246,7 +246,7 @@ class RequestPage(Adw.Bin):
         self.request.scripts = self.scripts
 
     @Gtk.Template.Callback()
-    def on_send(self, _):
+    def on_send(self, _button: Gtk.Button):
         self._reset_response()
         status_script = self.script_runner.run(self.scripts["pre_script"])
         if not status_script:

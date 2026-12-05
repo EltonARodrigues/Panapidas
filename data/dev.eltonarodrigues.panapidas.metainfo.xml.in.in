@@ -23,6 +23,23 @@
   <url type="contribute">https://codeberg.org/eltonarodrigues/Panapidas</url>
   <url type="bugtracker">https://codeberg.org/eltonarodrigues/Panapidas/issues</url>
   <releases>
+    <release version="1.1.0" date="2026-12-07">
+      <description>
+        <p>1.1.0</p>
+        <ul>
+          <li>Create a page to expand request response body</li>
+          <li>Show horizontal scroll in textview</li>
+          <li>Add empty state when has no env created</li>
+          <li>Fixed sidebar expand to allow click in all itema area</li>
+          <li>Fixed an issue where a group of variables would disappear upon saving.</li>
+          <li>Fixed an issue where a group of variables appears after deletion.</li>
+          <li>Fixed exception error when is a invalid script</li>
+          <li>Fixed wrong button css on rename popover</li>
+          <li>Apply correct style when change system theme</li>
+          <li>Add press enter to save on rename popover</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-11-10">
       <description>
         <p>First Release</p>
@@ -33,17 +50,6 @@
           <li>Add certificates</li>
           <li>Use of variables in requests</li>
           <li>Pre/post-request JavaScript scripts</li>
-        </ul>
-      </description>
-    </release>
-    <release version="1.1.0" date="2026-12-06">
-      <description>
-        <p>1.1.0</p>
-        <ul>
-          <li>Create a page to expand request response body</li>
-          <li>Show horizontal scroll in textview</li>
-          <li>Fix sidebar expand to allow click in all itema area</li>
-          <li>Add empty state when has no env created</li>
         </ul>
       </description>
     </release>
@@ -74,7 +80,17 @@
     <screenshot>
       <image>
         https://codeberg.org/eltonarodrigues/Panapidas/raw/branch/main/screenshots/Screenshot-3.png</image>
-      <caption>Application showing a variables page</caption>
+      <caption>Application showing a variables group page</caption>
+    </screenshot>
+    <screenshot>
+      <image>
+        https://codeberg.org/eltonarodrigues/Panapidas/raw/branch/main/screenshots/Screenshot-5.png</image>
+      <caption>Application showing variables from a group</caption>
+    </screenshot>
+    <screenshot>
+      <image>
+        https://codeberg.org/eltonarodrigues/Panapidas/raw/branch/main/screenshots/Screenshot-4.png</image>
+      <caption>Application showing a json response expanded</caption>
     </screenshot>
   </screenshots>
 </component>

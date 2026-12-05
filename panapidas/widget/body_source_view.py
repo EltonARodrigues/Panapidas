@@ -54,7 +54,7 @@ class BodySourceView(GtkSource.View):
         self.buffer.set_text(text, -1)
         
 
-    def update_style(self):
+    def update_style(self, *args):
         scheme = self.scheme_manager.get_scheme(
             "Adwaita-dark" if self.style_manager.get_dark() else "Adwaita",
         )

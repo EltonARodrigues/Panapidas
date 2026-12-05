@@ -120,5 +120,5 @@
 
 .custom_no_env {
   background-color: var(--headerbar-bg-color);
-  border-radius: 5px
+  border-radius: 5px;
 }

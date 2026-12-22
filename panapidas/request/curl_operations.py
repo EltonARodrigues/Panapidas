@@ -19,9 +19,10 @@
 import json
 import shlex
 
-from urllib.parse import parse_qsl, urlparse
+from urllib.parse import parse_qsl, urlparse, urlsplit
 
 from panapidas.model.requests import Request, RequestGroup
+
 
 class CurlOperations:
 
@@ -85,17 +86,71 @@ class CurlOperations:
         return None, None
 
     @staticmethod
-    def _get_url_from_tokens(token: str, iterator: iter) -> str:
-        parsed = urlparse(token)
+    def normalizar_url(url: str) -> str:
+        url = url.strip()
+        if not url:
+            return url
+        if "://" not in url:
+            return "http://" + url
+        return url
+
+    @staticmethod
+    def _get_url_from_token(token: str, iterator: iter) -> tuple[str | None, list]:
+        if token.startswith("-") or token.isdigit():
+            return None, []
+
+        parsed = urlparse(CurlOperations.normalizar_url(token))
+
         if parsed.scheme and parsed.netloc:
-            next(iterator, None)
-            return token
-        return ""
+            query = parse_qsl(parsed.query)
+            url = parsed._replace(query="", fragment="")
+            return url.geturl(), [
+                {"id": i, "key": q[0], "value": q[1]} for i, q in enumerate(query)
+            ]
+        return None, []
+
+    @staticmethod
+    def _convert_map_entry_to_str(itens: list, option: str, sep: str = ":") -> str:
+        command = ""
+        for item in itens:
+            command += f' {option} "{item.key}{sep}{item.value}" \ \n'
+        return command
+
+    @staticmethod
+    def build_curl_command(request: Request) -> str:
+
+        command = "curl "
+        command += f"--request {request.method} " if request.method != "GET" else ""
+
+        params = ""
+        for index, param in enumerate(request.params):
+            params += "&" if index > 0 else "?"
+            params += f"{param.key}={param.value}"
+
+        if len(params) > 0:
+            command += f"--location '{params}'  \ \n"
+
+        command += CurlOperations._convert_map_entry_to_str(request.headers, "-header")
+
+        if request.body["type"] == "raw":
+            command += f' -data \'{"".join(request.body["raw"].splitlines())}\''
+        elif request.body["type"] == "form_data":
+            command += CurlOperations._convert_map_entry_to_str(
+                request.body["form_data"], "--form", "="
+            )
+        elif request.body["type"] == "urlencoded":
+            command += CurlOperations._convert_map_entry_to_str(
+                request.body["urlencoded"], "--data-urlencode", "="
+            )
+
+        command += f" \ \n '{request.url}'"
+
+        return command
 
     @staticmethod
     def parse_curl_command(command: str, request: Request) -> Request:
         cmd_tokens = shlex.split(command)
-        iterator = iter(cmd_tokens)
+        iterator = iter(cmd_tokens[1:])
 
         headers = []
         method = "GET"
@@ -106,12 +161,12 @@ class CurlOperations:
             "urlencoded": [],
         }
         url = ""
+        params = []
 
         for token in iterator:
-            url = CurlOperations._get_url_from_tokens(token, iterator)
-
             if token == "-X" or token == "--request":
                 method = next(iterator, None)
+                continue
 
             key, value = CurlOperations._extract_headers(token, iterator)
             if key and value:
@@ -127,6 +182,11 @@ class CurlOperations:
                 body["type"] = body_type
                 body[body["type"]] = body_content
 
+            finded_url, finded_params = CurlOperations._get_url_from_token(token, iterator)
+            if finded_url is not None:
+                url = finded_url
+                params = finded_params
+
         method = "POST" if method == "GET" and body["type"] != "none" else method
 
         curl_request = Request(
@@ -134,7 +194,7 @@ class CurlOperations:
             name=request.name,
             method=method,
             headers=RequestGroup.build_map_entry(headers),
-            params=RequestGroup.build_map_entry(request.params),
+            params=RequestGroup.build_map_entry(params),
             url=url,
             body=body,
             scripts=request.scripts,

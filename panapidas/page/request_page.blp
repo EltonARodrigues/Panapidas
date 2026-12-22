@@ -41,12 +41,13 @@ template $RequestPage: Adw.Bin {
 
         Entry url_entry {
           hexpand: true;
-          placeholder-text: _("Enter URL");
+          placeholder-text: _("Enter URL or past curl");
           changed => $on_url_change();
         }
       }
 
-      Button send_request_button{
+      Adw.SplitButton send_request_button {
+        halign: center;
         label: _("Send");
 
         clicked => $on_send();

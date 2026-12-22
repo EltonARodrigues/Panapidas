@@ -127,13 +127,10 @@ class CurlOperations:
             params += "&" if index > 0 else "?"
             params += f"{param.key}={param.value}"
 
-        if len(params) > 0:
-            command += f"--location '{params}'  \ \n"
-
-        command += CurlOperations._convert_map_entry_to_str(request.headers, "-header")
+        command += CurlOperations._convert_map_entry_to_str(request.headers, "--header")
 
         if request.body["type"] == "raw":
-            command += f' -data \'{"".join(request.body["raw"].splitlines())}\''
+            command += f' --data \'{"".join(request.body["raw"].splitlines())}\''
         elif request.body["type"] == "form_data":
             command += CurlOperations._convert_map_entry_to_str(
                 request.body["form_data"], "--form", "="
@@ -143,7 +140,11 @@ class CurlOperations:
                 request.body["urlencoded"], "--data-urlencode", "="
             )
 
-        command += f" \ \n '{request.url}'"
+        command += (
+            f" '{request.url}{params}'"
+            if len(params) > 0
+            else f" '{request.url}'"
+        )
 
         return command
 
@@ -182,7 +183,9 @@ class CurlOperations:
                 body["type"] = body_type
                 body[body["type"]] = body_content
 
-            finded_url, finded_params = CurlOperations._get_url_from_token(token, iterator)
+            finded_url, finded_params = CurlOperations._get_url_from_token(
+                token, iterator
+            )
             if finded_url is not None:
                 url = finded_url
                 params = finded_params

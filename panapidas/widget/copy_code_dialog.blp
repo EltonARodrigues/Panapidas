@@ -1,0 +1,47 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $CopyCodeDialog: Adw.Dialog {
+  title: _("Curl");
+  content-width: 400;
+  content-height: 300;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar { }
+
+    content: Gtk.Overlay overlay {
+      ScrolledWindow response_body_scrolled_window {
+        height-request: 180;
+        width-request: 600;
+        has-frame: false;
+        vexpand: true;
+
+        styles [
+          "textview",
+        ]
+
+        $BodySourceView response_body {
+          editable: false;
+          vexpand: true;
+        }
+      }
+
+      [overlay]
+      Button expand_response_button {
+        icon-name: "edit-copy-symbolic";
+        tooltip-text: _("Copy to clipboard");
+        margin-bottom: 8;
+        margin-end: 8;
+        halign: end;
+        valign: end;
+
+        styles [
+          "osd",
+        ]
+
+        clicked => $on_copy_code();
+      }
+    };
+  };
+}

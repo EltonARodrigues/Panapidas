@@ -20,11 +20,12 @@
 import threading
 
 from gettext import gettext as _
-from gi.repository import Adw, GLib, Gtk, GObject, Pango
+from gi.repository import Adw, GLib, Gtk, GObject, Gio
 
 from panapidas.page.script_info_page import ScripInfoPage
 from panapidas.widget.map_list_menu import MapListMenu
 from panapidas.widget.body_source_view import BodySourceView
+from panapidas.widget.copy_code_dialog import CopyCodeDialog
 from panapidas.request.http_request import request, Response
 from panapidas.request.curl_operations import CurlOperations
 from panapidas.model.env_object import ActiveEnvs, EnvObject
@@ -133,6 +134,25 @@ class RequestPage(Adw.Bin):
         self.request_body_source.set_size_request(-1, 500)
 
         self.scripts = request.scripts
+
+        copy_as_curl_action = Gio.SimpleAction.new("open_copy_curl")
+        copy_as_curl_action.connect("activate", self._on_copy_curl)
+
+        group = Gio.SimpleActionGroup()
+        group.add_action(copy_as_curl_action)
+        self.insert_action_group("request", group)
+
+        menu = Gio.Menu()
+        menu.append("Copy as Curl", "request.open_copy_curl")
+        self.send_request_button.set_menu_model(menu)
+
+    def _on_copy_curl(self, *args):
+        copy_dialog = CopyCodeDialog(CurlOperations.build_curl_command(self.request))
+        copy_dialog.connect(
+            "send_to_clipboard",
+            lambda _widget: self.get_root().emit("notify-signal", _("Copy")),
+        )
+        copy_dialog.present(self)
 
     @staticmethod
     def set_response_bar_label(label: Gtk.Label, text: str):

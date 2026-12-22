@@ -26,6 +26,7 @@ from panapidas.page.script_info_page import ScripInfoPage
 from panapidas.widget.map_list_menu import MapListMenu
 from panapidas.widget.body_source_view import BodySourceView
 from panapidas.request.http_request import request, Response
+from panapidas.request.curl_operations import CurlOperations
 from panapidas.model.env_object import ActiveEnvs, EnvObject
 from panapidas.model.requests import Request
 from panapidas.utils.entry_env_formatter import (
@@ -345,6 +346,10 @@ class RequestPage(Adw.Bin):
     @Gtk.Template.Callback()
     def on_url_change(self, widget: Gtk.Entry):
         text = widget.get_text()
+
+        if text.startswith("curl "):
+            self.request = CurlOperations.parse_curl_command(text, self.request)
+            self._load_request(self.request)
         self.request.url = text
 
         apply_env_style(self.envs, text, widget)

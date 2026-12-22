@@ -375,8 +375,14 @@ class RequestPage(Adw.Bin):
         text = widget.get_text()
 
         if text.startswith("curl "):
-            self.request = CurlOperations.parse_curl_command(text, self.request)
-            self._load_request(self.request)
+            try:
+                self.request = CurlOperations.parse_curl_command(text, self.request)
+                self._load_request(self.request)
+                self.get_root().emit("notify-signal", _("Request parsed from curl command!"))
+            except Exception as e:
+                self.get_root().emit("notify-signal", _("Error parsing curl command: ") + str(e))
+                return
+
         self.request.url = text
 
         apply_env_style(self.envs, text, widget)

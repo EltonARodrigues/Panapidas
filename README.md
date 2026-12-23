@@ -1,12 +1,23 @@
+
+# Panapidas
+
 <div align="center">
   <img src="data/icons/hicolor/scalable/apps/dev.eltonarodrigues.panapidas.svg" width="128" height="128">
-
-    # Panapidas
 
     A simple HTTP client written in GTK/LibAdwaita. Panapidas focuses on being a simple client with the essentials for using and testing APIs.
 
   <img src="screenshots/Screenshot-2.png">
 </div>
+
+## Instalation
+
+Get Stable version from flathub:
+<br>
+<a href='https://flathub.org/apps/dev.eltonarodrigues.panapidas'>
+  <img width='240' alt='Get it on Flathub' src='https://flathub.org/api/badge?locale=en'/>
+</a>
+
+
 
 ## Motivation
 

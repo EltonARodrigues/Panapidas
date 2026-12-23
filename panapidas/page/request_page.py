@@ -62,12 +62,14 @@ class RequestPage(Adw.Bin):
     request_info_toggle_group = Gtk.Template.Child()
     response_header_scrolled_window = Gtk.Template.Child()
     response_body_scrolled_window = Gtk.Template.Child()
+    response_logs_scrolled_window = Gtk.Template.Child()
     response_status_label = Gtk.Template.Child()
     response_time_label = Gtk.Template.Child()
     response_size_label = Gtk.Template.Child()
     script_type_toggle_group = Gtk.Template.Child()
     script_source_view = Gtk.Template.Child()
     response_header_list = Gtk.Template.Child()
+    response_logs_list = Gtk.Template.Child()
 
     def __init__(self, request: Request, **kwargs):
         super().__init__(**kwargs)
@@ -148,12 +150,29 @@ class RequestPage(Adw.Bin):
         self.default_status_bar_label.set_visible(True)
 
         self.request_info_toggle_group.set_visible(False)
+        self.request_info_toggle_group.set_active(0)
         self.send_request_button.set_visible(False)
         self.cancel_request_button.set_visible(False)
 
         self.response_status_label.set_visible(False)
         self.response_time_label.set_visible(False)
         self.response_size_label.set_visible(False)
+
+        self.response_logs_list.remove_all()
+
+
+    def _handle_script_status(self, script_type: str, response = None):
+        script_status, script_log = self.script_runner.run(
+            self.scripts[script_type], response=response
+        )
+
+        if not script_status:
+            self.get_root().emit("notify-signal", _(f"Error running {script_type}!"))
+
+        for log in script_log:
+            self.response_logs_list.append(
+                MapListMenu.on_ready_only_list_row(log["type"], log["msg"])
+            )
 
     def _render_response(self, response: Response) -> bool:
         self.default_status_bar_label.set_visible(False)
@@ -175,11 +194,13 @@ class RequestPage(Adw.Bin):
         self.response_body.set_response(response.body)
         self.expand_response_button.set_visible(True)
         self.response_header_scrolled_window.set_visible(False)
+        self.response_logs_scrolled_window.set_visible(False)
         self.response_body_scrolled_window.set_visible(True)
 
-        status_script = self.script_runner.run(self.scripts["pos_script"], response=response)
-        if not status_script:
-            self.get_root().emit("notify-signal", _("Error running post-script!"))
+        self.response_logs_list.append(
+            MapListMenu.on_ready_only_list_row("Response", response.status)
+        )
+        self._handle_script_status("pos_script", response)
 
         self.response_header_list.remove_all()
         for header in response.headers.items():
@@ -249,9 +270,7 @@ class RequestPage(Adw.Bin):
     @Gtk.Template.Callback()
     def on_send(self, _button: Gtk.Button):
         self._reset_response()
-        status_script = self.script_runner.run(self.scripts["pre_script"])
-        if not status_script:
-            self.get_root().emit("notify-signal", _("Error running pre-script!"))
+        self._handle_script_status("pre_script")
 
         if self.is_destroyed or self.active_request:
             return None
@@ -321,12 +340,20 @@ class RequestPage(Adw.Bin):
     ):
         toggle_name = widget.get_property(active_name.get_name())
         if (toggle_name == "body"):
+            self.response_logs_scrolled_window.set_visible(False)
             self.response_header_scrolled_window.set_visible(False)
             self.response_body_scrolled_window.set_visible(True)
             self.expand_response_button.set_visible(True)
 
         if (toggle_name == "headers"):
+            self.response_logs_scrolled_window.set_visible(False)
             self.response_header_scrolled_window.set_visible(True)
+            self.response_body_scrolled_window.set_visible(False)
+            self.expand_response_button.set_visible(False)
+
+        if (toggle_name == "logs"):
+            self.response_logs_scrolled_window.set_visible(True)
+            self.response_header_scrolled_window.set_visible(False)
             self.response_body_scrolled_window.set_visible(False)
             self.expand_response_button.set_visible(False)
 

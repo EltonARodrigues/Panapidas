@@ -285,6 +285,11 @@ template $RequestPage: Adw.Bin {
               name: "headers";
               label: _("Headers");
             }
+
+            Adw.Toggle {
+              name: "logs";
+              label: _("Logs");
+            }
           }
         }
 
@@ -321,6 +326,22 @@ template $RequestPage: Adw.Bin {
         visible: false;
 
         Gtk.ListBox response_header_list {
+          styles [
+            "custom_list"
+          ]
+
+          selection-mode: none;
+        }
+      }
+
+      ScrolledWindow response_logs_scrolled_window {
+        height-request: 180;
+        width-request: 600;
+        has-frame: false;
+        vexpand: true;
+        visible: false;
+
+        Gtk.ListBox response_logs_list {
           styles [
             "custom_list"
           ]

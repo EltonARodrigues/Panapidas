@@ -116,6 +116,7 @@ class ScriptRequest:
         self.request = request
         self.pa = PanapidaObject(variables)
         self.request = PanapidasRequestObject(request, envs=variables.dict_envs if variables else None)
+        self.loggger_list = []
 
     def setup_interpreter(self, response: Response = None):
         interpreter = dukpy.JSInterpreter()
@@ -157,7 +158,12 @@ class ScriptRequest:
         interpreter.export_function("__pa_req_header_get",  self.request.header_get)
 
 
-        interpreter.export_function("__py_print", lambda *a: print(*a))
+        interpreter.export_function(
+            "__py_print",
+            lambda *a: self.loggger_list.append(
+                {"type": "Log", "msg": " ".join(map(str, a))}
+            ),
+        )
 
         interpreter.evaljs("""
             var console = {
@@ -169,7 +175,6 @@ class ScriptRequest:
 
         interpreter.evaljs("""
             has_response = call_python('__pa_has_response');
-            console.log(has_response);
             const pa = {
                 variable: {
                     get:   function(name)        { return call_python('__pa_var_get', name); },
@@ -199,14 +204,18 @@ class ScriptRequest:
 
         return interpreter
 
-    def run(self, code, response: Response = None) -> bool:
+    def run(self, code, response: Response = None) -> tuple[bool, list]:
         try:
             if not code:
-                return True
+                return True, []
+
+            self.loggger_list = []
 
             interpreter = self.setup_interpreter(response)
             interpreter.evaljs(code)
+
         except dukpy.JSRuntimeError as e:
-            logger.error("Error running script:", e)
-            return False
-        return True
+            err_message = str(e).split("at")[0]
+            self.loggger_list.append({"type": "Error", "msg": err_message.strip()})
+            return False, self.loggger_list
+        return True, self.loggger_list

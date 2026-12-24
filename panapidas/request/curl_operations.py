@@ -57,6 +57,19 @@ class CurlOperations:
         return None, None
 
     @staticmethod
+    def _extract_urlencoded(token: str, iterator: iter) -> dict | None:
+        if token == "--data-urlencode":
+            data = next(iterator, None)
+            parsed_data = dict(parse_qsl(data))
+            key = next(iter(parsed_data), None)
+
+            if key is None:
+                return None
+            return {"key": key, "value": parsed_data[key]}
+
+        return None
+
+    @staticmethod
     def _extract_body(token: str, iterator: iter) -> tuple[str | None, str | None]:
         if (
             token == "-d"
@@ -141,12 +154,36 @@ class CurlOperations:
             )
 
         command += (
-            f" '{request.url}{params}'"
-            if len(params) > 0
-            else f" '{request.url}'"
+            f" '{request.url}{params}'" if len(params) > 0 else f" '{request.url}'"
         )
 
         return command
+
+    @staticmethod
+    def skip_options(token: str, iterator: iter):
+        options = [
+            "--proxy",
+            "--data-binary",
+            "--data-raw",
+            "--user",
+            "--cookie",
+            "--output",
+            "--upload-file",
+            "--config",
+            "--cacert",
+            "--cert",
+            "--key",
+            "--resolve",
+            "--connect-to",
+            "--limit-rate",
+            "--max-time ",
+            "--retry",
+            "-T",
+            "--upload-file",
+        ]
+
+        if token in options:
+            next(iterator, None)
 
     @staticmethod
     def parse_curl_command(command: str, request: Request) -> Request:
@@ -165,6 +202,8 @@ class CurlOperations:
         params = []
 
         for token in iterator:
+            CurlOperations.skip_options(token, iterator)
+
             if token == "-X" or token == "--request":
                 method = next(iterator, None)
                 continue
@@ -172,6 +211,12 @@ class CurlOperations:
             key, value = CurlOperations._extract_headers(token, iterator)
             if key and value:
                 headers.append({"id": len(headers) + 1, "key": key, "value": value})
+
+            urlencoded = CurlOperations._extract_urlencoded(token, iterator)
+
+            if urlencoded is not None:
+                body["type"] = "urlencoded"
+                body["urlencoded"].append(urlencoded)
 
             body_type, body_content = CurlOperations._extract_form_data(token, iterator)
             if body_type is not None:

@@ -37,6 +37,7 @@ python_dir = python_bin.get_install_dir()
 subdir('data')
 subdir('panapidas')
 subdir('po')
+subdir('tests')
 
 gnome.post_install(
      glib_compile_schemas: true,

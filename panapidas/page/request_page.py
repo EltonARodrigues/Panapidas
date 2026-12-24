@@ -143,7 +143,7 @@ class RequestPage(Adw.Bin):
         self.insert_action_group("request", group)
 
         menu = Gio.Menu()
-        menu.append("Copy as Curl", "request.open_copy_curl")
+        menu.append(_("Copy as Curl"), "request.open_copy_curl")
         self.send_request_button.set_menu_model(menu)
 
     def _on_copy_curl(self, *args):

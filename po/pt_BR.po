@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:49-0300\n"
-"PO-Revision-Date: 2026-11-30 16:40-0300\n"
+"POT-Creation-Date: 2026-12-23 19:01-0300\n"
+"PO-Revision-Date: 2026-12-24 14:54-0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pt_BR\n"
@@ -22,40 +22,40 @@ msgstr ""
 msgid "Request saved!"
 msgstr "Requisição Salva!"
 
-#: panapidas/main.py:121
+#: panapidas/main.py:127
 msgid "Environment Group deleted!"
 msgstr "Grupo de variáveis deletado!"
 
-#: panapidas/main.py:123
+#: panapidas/main.py:130
 msgid "Failed to delete environment group"
 msgstr "Falha em deletar o grupo de variáveis"
 
-#: panapidas/main.py:152
+#: panapidas/main.py:159
 msgid "Some variables failed to sync: {names}"
 msgstr "Algumas variável de ambiente falharam na sincronização : {names}"
 
-#: panapidas/main.py:157
+#: panapidas/main.py:164
 msgid "Environment updated successfully"
 msgstr "Variável de ambiente atualizadas com sucesso"
 
-#: panapidas/main.py:224
+#: panapidas/main.py:231
 msgid "translator-credits"
 msgstr "crédito dos tradutores"
 
-#: panapidas/main.py:237
+#: panapidas/main.py:244
 msgid "Collection imported successfully!"
 msgstr "Coleção importada com sucesso!"
 
-#: panapidas/main.py:259
+#: panapidas/main.py:266
 msgid "Are you sure you want to delete this item?"
 msgstr "Tem certeza de que deseja excluir este item?"
 
-#: panapidas/main.py:281 panapidas/main.py:293
+#: panapidas/main.py:288 panapidas/main.py:300
 #: panapidas/widget/item_popover.py:43 panapidas/widget/request_sidebar.blp:39
 msgid "New Group"
 msgstr "Novo Grupo"
 
-#: panapidas/main.py:289 panapidas/main.py:297
+#: panapidas/main.py:296 panapidas/main.py:304
 #: panapidas/widget/item_popover.py:49 panapidas/widget/request_sidebar.blp:44
 msgid "New Request"
 msgstr "Nova Requisição"
@@ -70,7 +70,7 @@ msgstr "Pesquisar Variável"
 
 #. sensitive: false;
 #: panapidas/page/env_config_page.blp:20
-#: panapidas/widget/add_certificate.blp:10 panapidas/window.blp:44
+#: panapidas/widget/add_certificate.blp:10 panapidas/window.blp:45
 msgid "Save"
 msgstr "Salvar"
 
@@ -172,44 +172,44 @@ msgid "Delete Certificate"
 msgstr "Deletar Certificado"
 
 #: panapidas/page/request_page.blp:44
-msgid "Enter URL"
-msgstr "Insira a URL"
+msgid "Enter URL or past curl"
+msgstr "Digite a URL ou cole um curl"
 
-#: panapidas/page/request_page.blp:50
+#: panapidas/page/request_page.blp:51
 msgid "Send"
 msgstr "Enviar"
 
-#: panapidas/page/request_page.blp:64 panapidas/widget/add_certificate.blp:9
+#: panapidas/page/request_page.blp:65 panapidas/widget/add_certificate.blp:9
 #: panapidas/widget/change_value_dialog.blp:9
 #: panapidas/widget/delete_dialog.blp:10
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: panapidas/page/request_page.blp:97
+#: panapidas/page/request_page.blp:98
 msgid "Params"
 msgstr "Parâmetros"
 
-#: panapidas/page/request_page.blp:124 panapidas/page/request_page.blp:293
+#: panapidas/page/request_page.blp:125 panapidas/page/request_page.blp:287
 msgid "Headers"
 msgstr "Cabeçalho"
 
-#: panapidas/page/request_page.blp:151 panapidas/page/request_page.blp:288
+#: panapidas/page/request_page.blp:152 panapidas/page/request_page.blp:282
 msgid "Body"
 msgstr "Body"
 
-#: panapidas/page/request_page.blp:168
+#: panapidas/page/request_page.blp:169
 msgid "None"
 msgstr "Nenhum"
 
-#: panapidas/page/request_page.blp:173
+#: panapidas/page/request_page.blp:174
 msgid "form-data"
 msgstr "form-data"
 
-#: panapidas/page/request_page.blp:178
+#: panapidas/page/request_page.blp:179
 msgid "x-www-form-urlencoded"
 msgstr "x-www-form-urlencoded"
 
-#: panapidas/page/request_page.blp:183
+#: panapidas/page/request_page.blp:184
 msgid "raw"
 msgstr "raw"
 
@@ -229,29 +229,49 @@ msgstr "Pos-requisição"
 msgid "View Scripts"
 msgstr "Visualizar Scripts"
 
-#: panapidas/page/request_page.blp:272 panapidas/page/script_info_page.blp:45
+#: panapidas/page/request_page.blp:266 panapidas/page/script_info_page.blp:45
 msgid "Response"
 msgstr "Resposta"
 
-#: panapidas/page/request_page.blp:308
+#: panapidas/page/request_page.blp:292
+msgid "Logs"
+msgstr "Logs"
+
+#: panapidas/page/request_page.blp:307
 msgid "Status: "
 msgstr "Status: "
 
-#: panapidas/page/request_page.blp:313
+#: panapidas/page/request_page.blp:312
 msgid "Time: "
 msgstr "Tempo: "
 
-#: panapidas/page/request_page.blp:318
+#: panapidas/page/request_page.blp:317
 msgid "Size: "
 msgstr "Tamanho: "
 
-#: panapidas/page/request_page.py:170
-msgid "Error running post-script!"
-msgstr "Erro ao executar o script posterior!"
+#: panapidas/page/request_page.blp:374
+msgid "Expand Response"
+msgstr "Expandir Resposta"
 
-#: panapidas/page/request_page.py:242
-msgid "Error running pre-script!"
-msgstr "Erro ao executar o pré-script!"
+#: panapidas/page/request_page.py:146
+msgid "Copy as Curl"
+msgstr "Copiar como Curl"
+
+#: panapidas/page/request_page.py:153
+msgid "Copy"
+msgstr "Copiar"
+
+#: panapidas/page/request_page.py:190
+msgid "Error running {script_type}!"
+msgstr "Erro ao executar o  {script_type}!"
+
+#: panapidas/page/request_page.py:401
+msgid "Request parsed from curl command!"
+msgstr "Requisição extraída do comando curl!"
+
+#: panapidas/page/request_page.py:403
+msgid "Error parsing curl command: "
+msgstr "Erro ao extraír do comando curl!"
 
 #: panapidas/page/script_info_page.blp:5
 msgid "Script Snippers"
@@ -410,7 +430,7 @@ msgstr "Remover Item"
 msgid "Filename"
 msgstr "Nome do arquivo"
 
-#: panapidas/widget/rename_popover.blp:32
+#: panapidas/widget/rename_popover.blp:31
 msgid "Rename"
 msgstr "Renomear"
 
@@ -442,7 +462,7 @@ msgstr "_Atalhos do Teclado"
 msgid "_About Panapidas"
 msgstr "_Sobre Panapidas"
 
-#: panapidas/window.blp:5 panapidas/window.blp:63
+#: panapidas/window.blp:5 panapidas/window.blp:64
 msgid "Panapidas"
 msgstr "Panapidas"
 
@@ -450,14 +470,20 @@ msgstr "Panapidas"
 msgid "Requests"
 msgstr "Requisições"
 
-#: panapidas/window.blp:26
+#: panapidas/window.blp:27
 msgid "No Environment"
 msgstr "Sem Variáveis"
 
-#: panapidas/window.blp:37
+#: panapidas/window.blp:38
 msgid "Select a env group"
 msgstr "Selecione um grupo de variáveis"
 
-#: panapidas/window.blp:64
+#: panapidas/window.blp:65
 msgid "Select or create a request."
 msgstr "Selecione ou crie uma requisição."
+
+#~ msgid "Enter URL"
+#~ msgstr "Insira a URL"
+
+#~ msgid "Error running post-script!"
+#~ msgstr "Erro ao executar o script posterior!"

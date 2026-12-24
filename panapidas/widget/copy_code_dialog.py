@@ -35,7 +35,6 @@ class CopyCodeDialog(Adw.Dialog):
         super().__init__()
         self.command = command
         self.response_body.set_language("text")
-        print(command)
         self.response_body.set_response(command)
         
     @Gtk.Template.Callback()

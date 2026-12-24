@@ -397,15 +397,15 @@ class RequestPage(Adw.Bin):
         if text.startswith("curl "):
             try:
                 self.request = CurlOperations.parse_curl_command(text, self.request)
+                apply_env_style(self.envs, self.request.url, widget)
                 self._load_request(self.request)
                 self.get_root().emit("notify-signal", _("Request parsed from curl command!"))
             except Exception as e:
                 self.get_root().emit("notify-signal", _("Error parsing curl command: ") + str(e))
                 return
-
-        self.request.url = text
-
-        apply_env_style(self.envs, text, widget)
+        else:
+            self.request.url = text
+            apply_env_style(self.envs, text, widget)
 
     @Gtk.Template.Callback()
     def on_info_button_clicked(self, widget: Gtk.Button):

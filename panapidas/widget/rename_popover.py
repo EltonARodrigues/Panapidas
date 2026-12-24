@@ -51,7 +51,6 @@ class RenamePopover(Gtk.Popover):
 
     @Gtk.Template.Callback()
     def on_rename_change(self, widget: Gtk.Entry):
-        print("aaaa")
         self._rename = widget.get_text()
         item_id = GLib.Variant.new_string(self.item.id)
         new_name = GLib.Variant.new_string(self._rename)

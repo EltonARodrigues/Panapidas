@@ -8,11 +8,27 @@
   <summary>HTTP client for APIs</summary>
   <description>
     <p>
-      A simple HTTP client written in GTK/LibAdwaita. Panapidas focuses on being a simple client
-      with the essentials for using and testing APIs.
+      Basic HTTP client focuses on being a simple client with the essentials for using and testing APIs.
     </p>
-  </description>
 
+    <p>Features:</p>
+    <ul>
+        <li>🛜 Support for HTTP + REST requests</li>
+        <li>📂 Group requests</li>
+        <li>🔐 Add certificates</li>
+        <li>🔢 Use of variables in requests</li>
+        <li>📝 Pre/post-request JavaScript scripts</li>
+        <li>>_ Import/Export Curl command</li>
+    </ul>
+  </description>
+  <keywords>
+    <keyword translate="no">api</keyword>
+    <keyword translate="no">http</keyword>
+    <keyword translate="no">rest</keyword>
+    <keyword translate="no">libadwaita</keyword>
+    <keyword translate="no">gtk</keyword>
+    <keyword>request</keyword>
+  </keywords>
   <launchable type="desktop-id">@APPID@.desktop</launchable>
   <content_rating type="oars-1.1" />
   <developer id="panapidas.eltonarodrigues.dev">
@@ -23,6 +39,17 @@
   <url type="contribute">https://codeberg.org/eltonarodrigues/Panapidas</url>
   <url type="bugtracker">https://codeberg.org/eltonarodrigues/Panapidas/issues</url>
   <releases>
+    <release version="1.2.0" date="2026-12-24">
+      <description>
+        <p>1.2.0</p>
+        <ul>
+          <li>Import curl command when insert in url entry</li>
+          <li>Create a option to export request as Curl command</li>
+          <li>Create a widget to view script logs</li>
+          <li>Fix postman import when is a form data</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.1.0" date="2026-12-07">
       <description>
         <p>1.1.0</p>

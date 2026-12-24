@@ -21,7 +21,7 @@ import uuid
 
 from urllib.parse import parse_qsl, urlunparse, urlparse
 
-from panapidas.model.requests import RequestGroup, RequestItem
+from panapidas.model.requests import RequestGroup
 
 
 class ImportCollection:
@@ -104,17 +104,21 @@ class ImportCollection:
         }
 
         if "body" in item["request"]:
-            body_type = item["request"]["body"]["mode"]
+            body_type = (
+                "form_data"
+                if item["request"]["body"]["mode"] == "formdata"
+                else item["request"]["body"]["mode"]
+            )
 
-            body["type"] = item["request"]["body"]["mode"]
+            body["type"] = body_type
             body["raw"] = item["request"]["body"]["raw"] if body_type == "raw" else ""
             body["form_data"] = (
-                item["request"]["body"]["form_data"] if body_type == "form_data" else {}
+                item["request"]["body"]["formdata"] if body_type == "form_data" else []
             )
             body["urlencoded"] = (
                 item["request"]["body"]["urlencoded"]
                 if body_type == "urlencoded"
-                else {}
+                else []
             )
 
         return {
@@ -135,6 +139,7 @@ class ImportCollection:
             "body": body,
             "scripts": {"pre_script": "", "pos_script": ""},
         }
+
     def convert_group(self, items):
         return [self.convert_postman_item(item) for item in items]
 

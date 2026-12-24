@@ -96,7 +96,7 @@ class Request(RequestItem):
             MapEntry(
                 id=str(uuid.uuid4()),
                 key=form["key"],
-                value=form["value"],
+                value=form.get("value", ""),
                 active=form.get("active", True),
             )
             for index, form in enumerate(entry_list)
